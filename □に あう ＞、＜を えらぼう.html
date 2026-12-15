@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>□に あう ＞、＜を 書こう</title>
+<meta name="claude:search" content="2940と3000のように、2つの数の大きさをくらべて、□に合う不等号の＞か＜を選ぶ算数の練習アプリ。小学生向けで漢字は2年生まで。上のくらいから順にくらべる考え方を、ヒントと解説で学べる。問題は何問でも続き、解いた数が表示される。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef7fd; --panel:#dff1fb; --panel-line:#1c9ad6; --ink:#23303a; --boxbg:#ffffff;
+  --pink:#e6339a; --blue:#1c9ad6; --ok:#1f9d55; --ng:#d6452b; --btn:#1c9ad6; --btn-ink:#ffffff; --key:#ffffff; --muted:#5d7383;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14202a; --panel:#1f3342; --panel-line:#4cb4e8; --ink:#e8f1f7; --boxbg:#0f1a22;
+    --pink:#ff6cc0; --blue:#59c3f3; --ok:#4cd08a; --ng:#ff7a5c; --btn:#4cb4e8; --btn-ink:#0b1822; --key:#1b2d3a; --muted:#9db6c6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14202a; --panel:#1f3342; --panel-line:#4cb4e8; --ink:#e8f1f7; --boxbg:#0f1a22;
+  --pink:#ff6cc0; --blue:#59c3f3; --ok:#4cd08a; --ng:#ff7a5c; --btn:#4cb4e8; --btn-ink:#0b1822; --key:#1b2d3a; --muted:#9db6c6;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:500}
+main{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:4px 0 12px;font-weight:900}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp b{font-size:.9rem;color:var(--muted)}
+.seg button{font:inherit;font-weight:700;border:2px solid var(--panel-line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel-line);color:var(--btn-ink)}
+.prog{font-weight:900;font-size:1.05rem;margin:6px 0}
+.q{display:flex;gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:14px 12px}
+.qn{flex:none;width:38px;height:38px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.2rem}
+.qt{font-size:1.3rem;font-weight:900;line-height:1.6}
+.cmp{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 8px;font-family:Arial,sans-serif;font-weight:700;font-size:3rem;letter-spacing:.04em}
+.slot{width:84px;height:92px;border:3px solid var(--blue);background:var(--boxbg);border-radius:6px;display:grid;place-items:center;color:var(--pink);font-size:3.2rem;font-weight:700}
+.slot.empty::after{content:"？";opacity:.3;font-size:2.4rem}
+.slot.lock{border-color:var(--ok)}
+.sym{display:flex;gap:16px;justify-content:center;margin:12px 0 6px}
+.sym button{font:inherit;font-family:Arial,sans-serif;font-weight:700;font-size:2.6rem;width:92px;height:68px;border-radius:14px;border:3px solid var(--panel-line);background:var(--key);color:var(--pink);cursor:pointer}
+.sym button[aria-pressed="true"]{background:var(--panel-line);color:var(--btn-ink)}
+.sym button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.sub{font:inherit;font-weight:900;font-size:1.05rem;padding:10px 22px;border-radius:999px;border:2px solid var(--panel-line);background:transparent;color:var(--ink);cursor:pointer}
+.msg{min-height:2.2em;text-align:center;font-weight:900;font-size:1.2rem;margin-top:8px}
+.msg.ok{color:var(--ok)} .msg.ng{color:var(--ng)}
+.go{display:block;margin:10px auto 0;font:inherit;font-weight:900;font-size:1.25rem;padding:12px 34px;border-radius:999px;border:0;background:var(--btn);color:var(--btn-ink);cursor:pointer}
+.chk{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.exp{margin:12px auto 0;max-width:460px;background:var(--panel);border:2px dashed var(--panel-line);border-radius:10px;padding:10px 16px;line-height:1.7}
+.exp ul{margin:4px 0;padding-left:1.2em}
+.exp p{margin:4px 0}
+.exp strong{color:var(--pink);font-size:1.25rem;font-family:Arial,sans-serif}
+.exp .same{color:var(--muted)}
+.hintbox{max-width:460px;margin:6px auto;background:var(--panel);border-left:6px solid var(--pink);border-radius:8px;padding:8px 14px;line-height:1.7;font-weight:700}
+.hintbox p{margin:2px 0}
+@media (max-width:480px){.qn{width:32px;height:32px;font-size:1rem}.qt{font-size:1.1rem}.cmp{font-size:2.1rem;gap:8px}.slot{width:62px;height:72px;font-size:2.4rem}}
+</style>
+</head>
+<body>
+<main>
+  <h1>□に あう ＞、＜を えらぼう</h1>
+  <div class="opts">
+    <div class="grp seg" id="lv"><b>レベル</b>
+      <button data-v="1" aria-pressed="false">やさしい</button>
+      <button data-v="2" aria-pressed="true">ふつう</button>
+      <button data-v="3" aria-pressed="false">むずかしい</button>
+    </div>
+  </div>
+  <div id="app"></div>
+</main>
+<script>
+(function(){
+  var level=2, solved=0, score=0, cur=null, pick='', checked=false, tries=0, hs=0;
+  var app=document.getElementById('app');
+  var PL=['千','百','十','一'];
+  function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+
+  function makeProblem(){
+    var a,b,diff=null;
+    if(level===3 && Math.random()<.2){
+      a=rnd(900,999); b=rnd(1000,1100);
+    } else {
+      var len=(level===1&&Math.random()<.4)?3:4;
+      var p= level===1?0 : level===2? rnd(0,1) : rnd(2,3);
+      var base=[],i;
+      for(i=0;i<len;i++) base.push(i===0?rnd(1,9):rnd(0,9));
+      var other=base.slice(), pp=Math.min(p,len-1);
+      var lo=pp===0?1:0, v;
+      do{ v=rnd(lo,9); }while(v===base[pp]);
+      other[pp]=v;
+      for(i=pp+1;i<len;i++) other[i]=rnd(0,9);
+      a=parseInt(base.join(''),10); b=parseInt(other.join(''),10);
+    }
+    if(Math.random()<.5){var t=a;a=b;b=t;}
+    return {a:a,b:b,ans:a>b?'>':'<'};
+  }
+
+  function digitsOf(n){ var s=String(n); while(s.length<4) s=' '+s; return s.split(''); }
+  function firstDiff(){
+    var A=digitsOf(cur.a), B=digitsOf(cur.b), i;
+    for(i=0;i<4;i++) if(A[i]!==B[i]) return i;
+    return -1;
+  }
+
+  function render(){
+    app.innerHTML=
+      '<div class="prog">といた数 '+solved+'もん　一回でせいかい '+score+'もん</div>'+
+      '<div class="q"><div class="qn">'+(solved+1)+'</div><div class="qt">□に あう ＞、＜を えらぼう。</div></div>'+
+      '<div class="cmp"><span>'+cur.a+'</span><span class="slot empty" id="slot"></span><span>'+cur.b+'</span></div>'+
+      '<div class="sym" id="sym"><button data-s=">" aria-label="大なり">&gt;</button><button data-s="<" aria-label="小なり">&lt;</button></div>'+
+      '<div class="msg" id="msg"></div>'+
+      '<div class="hintbox" id="hintbox" hidden></div>'+
+      '<div class="row"><button class="sub" id="hintbtn">ヒントを見る</button><button class="sub chk" id="chk">こたえあわせ</button></div>'+
+      '<div id="nextwrap"></div>';
+    app.querySelectorAll('#sym button').forEach(function(b){
+      b.addEventListener('click',function(){ if(checked) return; pick=b.getAttribute('data-s'); clearMsg(); draw(); });
+    });
+    document.getElementById('chk').addEventListener('click',check);
+    document.getElementById('hintbtn').addEventListener('click',showHint);
+    draw();
+  }
+  function clearMsg(){var m=document.getElementById('msg'); m.textContent=''; m.className='msg';}
+  function draw(){
+    var s=document.getElementById('slot');
+    s.textContent=pick; s.classList.toggle('empty',pick==='');
+    app.querySelectorAll('#sym button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===pick?'true':'false');});
+  }
+  function check(){
+    if(checked) return;
+    var msg=document.getElementById('msg');
+    if(pick===''){ msg.textContent='＞か ＜を えらぼう。'; msg.className='msg ng'; return; }
+    if(pick===cur.ans){
+      checked=true; if(tries===0) score++; solved++;
+      msg.textContent='せいかい！'; msg.className='msg ok';
+      app.querySelector('.prog').textContent='といた数 '+solved+'もん　一回でせいかい '+score+'もん';
+      document.getElementById('slot').classList.add('lock');
+      app.querySelectorAll('#sym button').forEach(function(b){b.disabled=true;});
+      document.getElementById('hintbtn').hidden=true; document.getElementById('chk').hidden=true;
+      document.getElementById('hintbox').hidden=true;
+      document.getElementById('nextwrap').innerHTML=explain()+'<button class="go" id="next">つぎへ</button>';
+      document.getElementById('next').addEventListener('click',newQ);
+      document.getElementById('next').focus();
+    } else {
+      tries++; pick='';
+      msg.textContent='ちがうよ。上の くらいから もういちど くらべよう。'; msg.className='msg ng';
+      draw();
+    }
+  }
+
+  function explain(){
+    var a=cur.a, b=cur.b, la=String(a).length, lb=String(b).length, rows='', body='';
+    if(la!==lb){
+      var big=la>lb?a:b, small=la>lb?b:a;
+      body='<p>けたの 数が ちがうよ。'+small+'は '+String(small).length+'けた、'+big+'は '+String(big).length+'けた。</p><p>けたが 多い ほうが 大きい 数だよ。</p>';
+    } else {
+      var A=digitsOf(a), B=digitsOf(b), i;
+      for(i=4-la;i<4;i++){
+        if(A[i]===B[i]){ rows+='<li class="same">'+PL[i]+'のくらい：'+A[i]+' と '+B[i]+' → おなじ</li>'; }
+        else {
+          var bigger=parseInt(A[i],10)>parseInt(B[i],10)?A[i]:B[i];
+          rows+='<li>'+PL[i]+'のくらい：'+A[i]+' と '+B[i]+' → <b>'+bigger+'</b>の ほうが 大きい</li>'; break;
+        }
+      }
+      body='<p>上の くらいから じゅんに くらべるよ。</p><ul>'+rows+'</ul><p>はじめて ちがった くらいで 決まるよ。</p>';
+    }
+    return '<div class="exp"><b>かいせつ</b>'+body+'<p><strong>'+a+' '+cur.ans+' '+b+'</strong></p></div>';
+  }
+
+  function hints(){
+    var a=cur.a, b=cur.b;
+    if(String(a).length!==String(b).length){
+      return ['まず 2つの 数の けた数を 見くらべよう。','けた数が ちがうときは、けたが 多い ほうが 大きい 数だよ。'];
+    }
+    var i=firstDiff(), A=digitsOf(a), B=digitsOf(b);
+    return ['上の くらいの 数字から じゅんに くらべよう。',
+      'はじめて ちがうのは '+PL[i]+'のくらい。'+A[i]+' と '+B[i]+' を くらべてみよう。'];
+  }
+  function showHint(){
+    var h=hints(); hs=Math.min(hs+1,2);
+    var box=document.getElementById('hintbox'); box.hidden=false;
+    box.innerHTML=h.slice(0,hs).map(function(t,i){return '<p>ヒント'+(i+1)+'：'+t+'</p>';}).join('');
+    var b=document.getElementById('hintbtn');
+    if(hs>=2) b.hidden=true; else b.textContent='もうひとつヒント';
+  }
+
+  function newQ(){cur=makeProblem();pick='';checked=false;tries=0;hs=0;render();}
+  document.getElementById('lv').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    level=parseInt(b.getAttribute('data-v'),10); newQ();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ var n=document.getElementById('next'); if(n) n.click(); else check(); }
+  });
+  newQ();
+})();
+</script>
+</body>
+</html>
